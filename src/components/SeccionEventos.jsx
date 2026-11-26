@@ -1,4 +1,3 @@
-
 import EventoCard from "./EventoCard.jsx";
 
 export default function SeccionEventos({
@@ -14,22 +13,18 @@ export default function SeccionEventos({
   textosCategorias,
   idioma,
   textosCarga,
-  textosSinEventos
+  textosSinEventos,
+  compacto = false,
 }) {
   return (
-    <section className="bg-[#f7f7f7] py-8">
-      <div className="mx-auto max-w-[1500px] px-6 lg:px-8">
-
+    <section className={compacto ? "mt-12" : "bg-[#f7f7f7] py-8"}>
+      <div className={compacto ? "w-full" : "mx-auto max-w-7xl px-6 lg:px-8"}>
         {/* Encabezado */}
         <div className="mb-5 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-[#141414]">
-              {titulo}
-            </h2>
+            <h2 className="text-xl font-bold text-[#141414]">{titulo}</h2>
 
-            <p className="mt-1 text-sm text-neutral-500">
-              {descripcion}
-            </p>
+            <p className="mt-1 text-sm text-neutral-500">{descripcion}</p>
           </div>
 
           <a
@@ -42,22 +37,18 @@ export default function SeccionEventos({
 
         {/* Estado de carga */}
         {cargando && (
-          <p className="text-neutral-500">
-            {textosCarga?.indicador}
-          </p>
+          <p className="text-neutral-500">{textosCarga?.indicador}</p>
         )}
 
         {/* Error de la API */}
-        {error && (
-          <p className="text-red-600">{error}</p>
-        )}
+        {error && <p className="text-red-600">{error}</p>}
 
         {/* Tarjetas de eventos */}
         {!cargando && !error && (
           <>
             {eventos.length === 0 ? (
               <p className="text-neutral-500">
-               {textosSinEventos?.no_encontrado}
+                {textosSinEventos?.no_encontrado}
               </p>
             ) : (
               <div className="flex gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible">

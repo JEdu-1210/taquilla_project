@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar.jsx";
 import { useEffect, useState } from "react";
 import HomePage from "./pages/home.page.jsx";
 import Explorar from "./pages/Explorar.jsx";
+import DetalleEvento from "./pages/DetalleEvento.jsx";
 
 function leerSeleccion() {
   return window.location.hash.slice(1) || "inicio";
@@ -20,6 +21,8 @@ function App() {
   const [textoGrande, setTextoGrande] = useState(false);
 
   const datos = useTextos(idioma);
+  const esDetalleEvento = activo.startsWith("evento/");
+  const slug = esDetalleEvento ? activo.split("/")[1]:null;
 
   // Detectar cambios en la navegación
   useEffect(() => {
@@ -72,7 +75,15 @@ function App() {
       {activo === "inicio" && (
         <HomePage idioma={idioma} textos={datos.textos} />
       )}
-      {activo === "explorar" && <Explorar textos={datos.textos} idioma={idioma}/>}
+      {activo === "explorar" && (
+        <Explorar textos={datos.textos} idioma={idioma} />
+      )}
+      {esDetalleEvento &&(
+        <DetalleEvento
+        slug={slug}
+        textos={datos.textos}
+        idioma={idioma}/> 
+      )}
     </>
   );
 }
