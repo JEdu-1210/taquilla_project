@@ -9,6 +9,7 @@ import EventoInformacion from "../components/EventoInformacion.jsx";
 import EventoDescripcion from "../components/EventoDescripcion.jsx";
 import SeccionEventos from "../components/SeccionEventos.jsx";
 import Footer from "../components/Footer.jsx";
+import BotonCalendario from "../components/BotonCalendario.jsx";
 export default function DetalleEvento({ slug, textos, idioma }) {
   const [evento, setEvento] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -83,16 +84,18 @@ export default function DetalleEvento({ slug, textos, idioma }) {
   if (!evento) {
     return <p>{textos?.errores?.no_encontrado}</p>;
   }
- console.log("funciones del evento:", evento?.funciones);
+
   return (
     <>
       <main className="mx-auto max-w-7xl px-6 py-8">
         <Breadcrumb evento={evento} textos={textos} />
         <EventoAfiche evento={evento} />
         <EventoInformacion evento={evento} textos={textos} idioma={idioma} />
+
+        <BotonCalendario evento={evento} textos={textos} />
         <EventoDescripcion evento={evento} textos={textos} />
         <SeccionEventos
-            compacto={true}
+          compacto={true}
           titulo={textos?.paginas?.detalleEvento?.relacionados?.titulo}
           eventos={relacionados}
           idioma={idioma}

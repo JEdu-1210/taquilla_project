@@ -49,7 +49,7 @@ export async function cerrarSesion() {
     credentials: "include",
   });
 
-  if (!respuesta.ok) {
+  if (respuesta.status !== 204) {
     throw new Error(`HTTP ${respuesta.status}`);
   }
 }

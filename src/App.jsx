@@ -7,6 +7,7 @@ import Explorar from "./pages/Explorar.jsx";
 import DetalleEvento from "./pages/DetalleEvento.jsx";
 import IniciarSesion from "./pages/IniciarSesion.jsx";
 import { cerrarSesion } from "./hooks/AutenticacionService.js";
+import Aviso from "./components/Aviso.jsx";
 
 function leerSeleccion() {
   return window.location.hash.slice(1) || "inicio";
@@ -22,6 +23,8 @@ function App() {
   const [consulta, setConsulta] = useState("");
   const [textoGrande, setTextoGrande] = useState(false);
   const [usuario, setUsuario] = useState(null);
+  const [avisoSesion, setAvisoSesion] = useState(false);
+  const [errorSesion, setErrorSesion] = useState(false);
   const datos = useTextos(idioma);
   const esDetalleEvento = activo.startsWith("evento/");
   const slug = esDetalleEvento ? activo.split("/")[1] : null;
@@ -72,7 +75,7 @@ function App() {
 
       setUsuario(null);
 
-      window.location.hash = "#inicio";
+      /* window.location.hash = "#inicio"; */ //Comentamos esta linea ya que al cerrar sesion me redirigia a la homePages
     } catch (error) {
       console.error("Error al cerrar sesión:", error);
     }
