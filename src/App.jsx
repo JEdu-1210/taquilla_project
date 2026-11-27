@@ -6,6 +6,7 @@ import HomePage from "./pages/home.page.jsx";
 import Explorar from "./pages/Explorar.jsx";
 import DetalleEvento from "./pages/DetalleEvento.jsx";
 import IniciarSesion from "./pages/IniciarSesion.jsx";
+import { cerrarSesion } from "./hooks/AutenticacionService.js";
 
 function leerSeleccion() {
   return window.location.hash.slice(1) || "inicio";
@@ -20,7 +21,7 @@ function App() {
   const [activo, setActivo] = useState(leerSeleccion);
   const [consulta, setConsulta] = useState("");
   const [textoGrande, setTextoGrande] = useState(false);
-
+  const [usuario, setUsuario] = useState(null);
   const datos = useTextos(idioma);
   const esDetalleEvento = activo.startsWith("evento/");
   const slug = esDetalleEvento ? activo.split("/")[1] : null;
@@ -60,26 +61,46 @@ function App() {
     setActivo("evento");
     window.history.replaceState(null, "", "#evento");
   }
+  const ocultarNavbar = activo === "ingresar";
+  function manejarInicioSesion(usuarioAutenticado) {
+    setUsuario(usuarioAutenticado);
+    window.location.hash = "#inicio";
+  }
+  async function manejarCerrarSesion() {
+    try {
+      await cerrarSesion();
 
+      setUsuario(null);
+
+      window.location.hash = "#inicio";
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  }
   return (
     <>
-      <Navbar
-        {...datos}
-        idioma={idioma}
-        cambiarIdioma={setIdioma}
-        activo={activo}
-        onBuscar={buscar}
-        textoGrande={textoGrande}
-        alternarTexto={() => setTextoGrande((valor) => !valor)}
-      />
-
+      {!ocultarNavbar && (
+        <Navbar
+          {...datos}
+          usuario={usuario}
+          onCerrarSesion={manejarCerrarSesion}
+          idioma={idioma}
+          cambiarIdioma={setIdioma}
+          activo={activo}
+          onBuscar={buscar}
+          textoGrande={textoGrande}
+          alternarTexto={() => setTextoGrande((valor) => !valor)}
+        />
+      )}
       {activo === "inicio" && (
         <HomePage idioma={idioma} textos={datos.textos} />
       )}
       {activo === "explorar" && (
         <Explorar textos={datos.textos} idioma={idioma} />
       )}
-      {activo === "ingresar" && <IniciarSesion />}
+      {activo === "ingresar" && (
+        <IniciarSesion onSesionIniciada={manejarInicioSesion} />
+      )}
       {esDetalleEvento && (
         <DetalleEvento slug={slug} textos={datos.textos} idioma={idioma} />
       )}

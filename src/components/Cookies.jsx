@@ -26,7 +26,7 @@ export default function Cookies({textos}) {
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button
-          cclassName="min-w-0 rounded-lg border border-neutral-300 px-3 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100"
+          className="min-w-0 rounded-lg border border-neutral-300 px-3 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100"
           onClick={rechazarCookies}
         >
           {textos?.botones?.rechazar}

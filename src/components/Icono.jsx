@@ -73,9 +73,9 @@ const TRAZOS = {
     <>
       <path
         d="M18.6667 10.5L12.25 16.9167L9.33337 14"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         stroke="white"
       />
     </>
